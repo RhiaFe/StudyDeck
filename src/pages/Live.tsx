@@ -4,7 +4,7 @@ import { actions, useStore } from '../lib/store'
 import { makeRoomCode, openRoom, scoreFor, type LiveMsg, type LivePlayer, type Transport } from '../lib/live'
 import { quizFromCards } from '../lib/generate'
 import { plural, shuffle, uid } from '../lib/id'
-import { hasSupabase } from '../lib/config'
+import { appUrl, hasSupabase } from '../lib/config'
 import type { QuizQuestion } from '../lib/types'
 import { Button, Card, Pill } from '../components/ui'
 
@@ -129,7 +129,7 @@ function Host({ initialDeck, onExit }: { initialDeck: string; onExit: () => void
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-5 text-white">
-        <div><p className="text-sm text-slate-400">Join at <b>{location.host}/live</b> with code</p><p className="font-mono text-4xl font-bold tracking-widest text-amber-400">{code}</p></div>
+        <div><p className="text-sm text-slate-400">Join at <b>{appUrl('/live').replace(/^https?:\/\//, '')}</b> with code</p><p className="font-mono text-4xl font-bold tracking-widest text-amber-400">{code}</p></div>
         <div className="text-right"><p className="font-semibold">{view.deckTitle}</p><p className="text-sm text-slate-400">{plural(view.players.length, 'player')} · {tr.current?.kind === 'realtime' ? 'online' : 'this browser only'}</p></div>
       </div>
 

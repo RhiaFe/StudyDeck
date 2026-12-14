@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actions, useStore } from '../lib/store'
 import { masteryOf } from '../lib/srs'
 import { encodeDeck } from '../lib/share'
+import { appUrl } from '../lib/config'
 import { cardsToTsv } from '../lib/importers'
 import { deckStats } from '../components/DeckCard'
 import { Button, Card, Empty, Pill, Progress } from '../components/ui'
@@ -28,7 +29,7 @@ export default function DeckView() {
   const st = deckStats(deck, progress)
 
   async function share() {
-    const url = `${location.origin}/import#${await encodeDeck(deck!)}`
+    const url = appUrl(`/import#${await encodeDeck(deck!)}`)
     try { await navigator.clipboard.writeText(url); setShareMsg('Share link copied. Anyone who opens it gets a copy of this deck.') }
     catch { setShareMsg(url) }
   }

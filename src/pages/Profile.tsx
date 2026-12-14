@@ -5,6 +5,7 @@ import { cloud, useCloud, type Group, type PublicDeck, type PublicProfile } from
 import { levelProgress, liveStreak, rankTitle } from '../lib/gamify'
 import { colorFor, dayKey, plural } from '../lib/id'
 import { masteryOf } from '../lib/srs'
+import { appUrl } from '../lib/config'
 import Avatar, { GEM } from '../components/Avatar'
 import SignInPrompt from '../components/SignInPrompt'
 import { dialogs } from '../components/dialogs'
@@ -46,7 +47,7 @@ export default function Profile() {
   const line = [p.school, p.program, p.year].filter(Boolean).join(' · ')
 
   async function share() {
-    const url = me ? `${location.origin}/u/${isMe ? me.username : username}` : location.origin
+    const url = appUrl(me ? `/u/${isMe ? me.username : username}` : '/')
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* clipboard blocked */ }
   }
   async function toggleFollow() {
@@ -106,7 +107,7 @@ function InviteBanner() {
   const { me } = useCloud()
   const [msg, setMsg] = useState<string | null>(null)
   async function invite() {
-    const url = `${location.origin}/auth${me ? `?ref=${me.username}` : ''}`
+    const url = appUrl(`/auth${me ? `?ref=${me.username}` : ''}`)
     const text = 'Study with me on StudyDeck! Turn notes into flashcards and quizzes.'
     if (navigator.share) { try { await navigator.share({ title: 'StudyDeck', text, url }); return } catch { /* cancelled */ } }
     try { await navigator.clipboard.writeText(url); setMsg('Invite link copied') } catch { setMsg(url) }

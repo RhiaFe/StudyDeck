@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   // ANTHROPIC_API_KEY is used by the local AI endpoint and is never bundled into the app.
   const env = loadEnv(mode, process.cwd(), '')
   return {
+    // GitHub Pages serves the site from /StudyDeck/; the deploy workflow sets BASE_PATH. Locally it stays /.
+    base: process.env.BASE_PATH || '/',
     plugins: [react(), tailwindcss(), studyDeckAi(env.ANTHROPIC_API_KEY)],
     test: { environment: 'node' },
   } as never

@@ -206,6 +206,20 @@ into database functions would close that gap.
 
 ## Deploy (optional)
 
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds the app and publishes it at
+`https://<your-username>.github.io/<repo-name>/` on every push to `main`. One-time setup
+(the repository must be public on a free GitHub account):
+
+1. **Settings → Secrets and variables → Actions → New repository secret**: add
+   `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` with the same values as your `.env`.
+   Never commit `.env` itself.
+2. **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**.
+3. **Actions → Deploy to GitHub Pages → Run workflow** (or push any commit).
+
+### Other hosts
+
 `npm run build` outputs a static site in `dist/`; `vercel.json` rewrites every route to
 `index.html` for Vercel (on Netlify, add a `/* /index.html 200` redirect). Set the two
 `VITE_SUPABASE_*` variables in the host's settings.
